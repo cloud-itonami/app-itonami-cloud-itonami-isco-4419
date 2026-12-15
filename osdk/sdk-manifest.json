@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4419",
+  "ontologySha256": "d1f48d2f9484d7a41d9f6c539fd9ac22d6a108b6164043c6eb33c09a1a74b717",
+  "ontologyMetadataSha256": "487bbdd0135dbab4b04ad924cd8cd8ab319d27627ade169a1f8fc9e4c476bbdc",
+  "sdkTreeSha256": "edfaf35736f89fe647d88325996bf4029baf7f67f0330fe0b54d4e0739ef75da",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0d6ed98d4483974dcba4f7ed4814df7a8b8cce3a79aa1670e07401fc004740ae"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b82545f9af0340f908df1eb369a4b82b6dbc32b113bd3f65915edc7d73a01e92"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "593f76205bd28e3e50a28d7d69c16ddbee6c9aebce21ea45b0a1254c5b1556cb"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceWorkflowState.ts",
+      "sha256": "cedfb59012c106a357ed1c91482388816104cf25aedf83a5cda08e5ff60b4a65"
+    },
+    {
+      "path": "sdk/ontology/actions/openServiceEngagement.ts",
+      "sha256": "d385d23a4421a6b01cac934fb6ce2f0c88ff3fbf224f3d43a04ca0a3ff32dca1"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeRecordDestruction.ts",
+      "sha256": "8104d5e5d8d690399aeefeb7a11b739faf32abbdf33741484025d5dcd5960438"
+    },
+    {
+      "path": "sdk/ontology/actions/runPhysicalAiProbe.ts",
+      "sha256": "8775822e7520da8b7e61fe44c50994ce2e58c8407f421c581c02b514b44062e8"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "6b28b332a8a43a6c4fbac2fcc330e96a446eda65faf79544d398d1575fbbbc00"
+    },
+    {
+      "path": "sdk/ontology/actions/submitAccessRequest.ts",
+      "sha256": "039c3e7154589b4a9a1c01fc275fc2f171e505435f9907fabf0796aec5dff412"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "cb978c961f29617750e0e3e4b8f4ca22ec1d68fa224e8bacdc4929b762af3e04"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c291b65651591508c032d0a4bcbb5bb31988b4205ee3def1d1ab43268ca8166b"
+    },
+    {
+      "path": "sdk/ontology/objects/AccessRequest.ts",
+      "sha256": "a739a24db83a3186d074352eddf66e88dc6c4b3105dc44ba196436bd4047b2c0"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "942886e558425c6cc335a285bfbc351a53c7d0954f0ffefe78fabaaa05a990f9"
+    },
+    {
+      "path": "sdk/ontology/objects/ClericalRecord.ts",
+      "sha256": "2a447512ffb6e406a20ca9120a5da8b274f59efd8bca5451c425e1c0c3ce3f5b"
+    },
+    {
+      "path": "sdk/ontology/objects/ClericalWorkflow.ts",
+      "sha256": "775a0ddbc56a5d89fc9a05d62138184d2d324009527a396f6a4ccc95cbd15910"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicalAiProbe.ts",
+      "sha256": "79c72904fd0ac7076e24ae4b9a1316d1f4159164108e4a8632b739d0fc6cf159"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceEngagement.ts",
+      "sha256": "6312416dbe6b4c7b5eb8f1cc645f11b813774adf9df3749bc5cc0712caf56e55"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
