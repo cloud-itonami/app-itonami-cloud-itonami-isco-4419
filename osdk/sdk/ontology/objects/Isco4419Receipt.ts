@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AccessRequest } from './AccessRequest.js';
-import type { ClericalWorkflow } from './ClericalWorkflow.js';
+import type { Isco4419SchemeEntry } from './Isco4419SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ClericalRecord {
+export namespace Isco4419Receipt {
   export type PropertyKeys =
-    | 'asOfDay'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
-    | 'lastModifiedAt'
-    | 'recordTitle'
-    | 'retentionExpiryDay'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly accessRequests: AccessRequest.ObjectSet;
-    readonly governingWorkflow: $SingleLinkAccessor<ClericalWorkflow>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4419SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AsOfDay'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly asOfDay: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace ClericalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace ClericalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RecordTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetentionExpiryDay'
+     *   display name: 'RootCid'
      */
-    readonly retentionExpiryDay: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ClericalRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ClericalRecord, ClericalRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4419Receipt, Isco4419Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ClericalRecord.Props = keyof ClericalRecord.Props,
-  > = $Osdk.Instance<ClericalRecord, OPTIONS, K>;
+    K extends keyof Isco4419Receipt.Props = keyof Isco4419Receipt.Props,
+  > = $Osdk.Instance<Isco4419Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ClericalRecord.Props = keyof ClericalRecord.Props,
+    K extends keyof Isco4419Receipt.Props = keyof Isco4419Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ClericalRecord extends $ObjectTypeDefinition {
+export interface Isco4419Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ClericalRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4419Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ClericalRecord.ObjectSet;
-    props: ClericalRecord.Props;
-    linksType: ClericalRecord.Links;
-    strictProps: ClericalRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ClericalRecord';
-    description: 'A managed administrative record subject to retention-floor and clearance-ordinal invariants.';
-    displayName: 'Clerical Record';
+    objectSet: Isco4419Receipt.ObjectSet;
+    props: Isco4419Receipt.Props;
+    linksType: Isco4419Receipt.Links;
+    strictProps: Isco4419Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4419Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4419.';
+    displayName: 'ISCO-4419 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface ClericalRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accessRequests: $ObjectMetadata.Link<AccessRequest, true>;
-      governingWorkflow: $ObjectMetadata.Link<ClericalWorkflow, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4419SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AsOfDay'
+       *   display name: 'CanonicalTargetId'
        */
-      asOfDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface ClericalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface ClericalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'OntologyVerificationState'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'ReceiptId'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetentionExpiryDay'
+       *   display name: 'RootCid'
        */
-      retentionExpiryDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ClericalRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ClericalRecord';
+    rid: 'ri.Isco4419Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ClericalRecord = {
+export const Isco4419Receipt = {
   type: 'object',
-  apiName: 'ClericalRecord',
+  apiName: 'Isco4419Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ClericalRecord',
+    rid: 'ri.Isco4419Receipt',
   },
-} satisfies ClericalRecord & { internalDoNotUseMetadata: { rid: string } } as ClericalRecord;
+} satisfies Isco4419Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4419Receipt;

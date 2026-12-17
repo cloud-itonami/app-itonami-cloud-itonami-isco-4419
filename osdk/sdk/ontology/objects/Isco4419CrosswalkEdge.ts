@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ClericalWorkflow } from './ClericalWorkflow.js';
+import type { Isco4419ConceptNode } from './Isco4419ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicalAiProbe {
+export namespace Isco4419CrosswalkEdge {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinTolerance'
-    | 'measurementValue'
-    | 'probeType'
-    | 'toleranceBand'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatingProbes: ClericalWorkflow.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4419ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace PhysicalAiProbe {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace PhysicalAiProbe {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinTolerance'
+     *   display name: 'MappingRelation'
      */
-    readonly isWithinTolerance: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProbeType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly probeType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToleranceBand'
+     *   display name: 'TargetConceptCode'
      */
-    readonly toleranceBand: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PhysicalAiProbe {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicalAiProbe, PhysicalAiProbe.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4419CrosswalkEdge, Isco4419CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicalAiProbe.Props = keyof PhysicalAiProbe.Props,
-  > = $Osdk.Instance<PhysicalAiProbe, OPTIONS, K>;
+    K extends keyof Isco4419CrosswalkEdge.Props = keyof Isco4419CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4419CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicalAiProbe.Props = keyof PhysicalAiProbe.Props,
+    K extends keyof Isco4419CrosswalkEdge.Props = keyof Isco4419CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicalAiProbe extends $ObjectTypeDefinition {
+export interface Isco4419CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicalAiProbe';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4419CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicalAiProbe.ObjectSet;
-    props: PhysicalAiProbe.Props;
-    linksType: PhysicalAiProbe.Links;
-    strictProps: PhysicalAiProbe.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicalAiProbe';
-    description: 'A measurement probe from the kotoba.robotics process-physics solvers used to validate clerical workflow execution.';
-    displayName: 'Physical AI Probe';
+    objectSet: Isco4419CrosswalkEdge.ObjectSet;
+    props: Isco4419CrosswalkEdge.Props;
+    linksType: Isco4419CrosswalkEdge.Links;
+    strictProps: Isco4419CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4419CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4419 concepts to external registries.';
+    displayName: 'ISCO-4419 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface PhysicalAiProbe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatingProbes: $ObjectMetadata.Link<ClericalWorkflow, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4419ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface PhysicalAiProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface PhysicalAiProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinTolerance'
+       *   display name: 'MappingRelation'
        */
-      isWithinTolerance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeType'
+       *   display name: 'RepositoryAnchorId'
        */
-      probeType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToleranceBand'
+       *   display name: 'TargetConceptCode'
        */
-      toleranceBand: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PhysicalAiProbe extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicalAiProbe';
+    rid: 'ri.Isco4419CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicalAiProbe = {
+export const Isco4419CrosswalkEdge = {
   type: 'object',
-  apiName: 'PhysicalAiProbe',
+  apiName: 'Isco4419CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicalAiProbe',
+    rid: 'ri.Isco4419CrosswalkEdge',
   },
-} satisfies PhysicalAiProbe & { internalDoNotUseMetadata: { rid: string } } as PhysicalAiProbe;
+} satisfies Isco4419CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4419CrosswalkEdge;
